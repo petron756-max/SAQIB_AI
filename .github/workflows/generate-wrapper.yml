@@ -32,8 +32,7 @@ steps:
       test -f gradle/wrapper/gradle-wrapper.jar
 
   - name: Verify Wrapper
-    run: |
-      ./gradlew --version
+    run: ./gradlew --version
 
   - name: Commit Wrapper Files
     run: |
