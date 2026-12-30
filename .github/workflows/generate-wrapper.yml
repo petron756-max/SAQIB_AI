@@ -2,7 +2,7 @@ name: Android debug
 
 on:
   push:
-    branches: [main, feature/android-chat]
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -22,8 +22,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - run: sdkmanager "platforms;android-36" "build-tools;35.0.0"
+      - name: Ensure required Android SDK packages are installed
+        run: |
+          if [[ ! -f "$ANDROID_HOME/platforms/android-36/android.jar" || ! -d "$ANDROID_HOME/build-tools/35.0.0" ]]; then
+            JAVA_HOME="$JAVA_HOME_21_X64" "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0"
+          fi
       - name: Check official Gradle 8.13 wrapper
         run: echo "81a82aaea5abcc8ff68b3dfcb58b3c3c429378efd98e7433460610fecd7ae45f  gradle/wrapper/gradle-wrapper.jar" | sha256sum --check
       - uses: gradle/actions/setup-gradle@v4
